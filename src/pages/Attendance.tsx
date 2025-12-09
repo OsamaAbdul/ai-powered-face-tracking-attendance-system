@@ -234,7 +234,7 @@ export default function Attendance() {
     if (distance > targetRadius) {
       toast({
         title: 'Location Verification Failed',
-        description: `You must be at the hub to mark attendance. You are ${distance.toFixed(2)}km away.`,
+        description: `You are ${(distance * 1000).toFixed(0)}m away from the hub. Max allowed: ${(targetRadius * 1000).toFixed(0)}m.`,
         variant: 'destructive',
       });
       setIsProcessing(false);
@@ -425,6 +425,22 @@ export default function Attendance() {
             </div>
           )}
         </div>
+
+        {/* Debug Info (Temporary) */}
+        {currentSession && userLocation && (
+          <div className="mb-6 rounded-lg border border-muted bg-muted/50 p-3 text-xs font-mono">
+            <p className="font-bold">Debug Location Info:</p>
+            <p>User: {userLocation.latitude.toFixed(6)}, {userLocation.longitude.toFixed(6)}</p>
+            <p>Hub : {currentSession.latitude?.toFixed(6)}, {currentSession.longitude?.toFixed(6)}</p>
+            <p>Dist: {(calculateDistance(
+              userLocation.latitude,
+              userLocation.longitude,
+              currentSession.latitude || 0,
+              currentSession.longitude || 0
+            ) * 1000).toFixed(2)}m</p>
+            <p>Rad : {(currentSession.radius || 0) * 1000}m</p>
+          </div>
+        )}
 
         {!matchResult ? (
           <WebcamCapture
